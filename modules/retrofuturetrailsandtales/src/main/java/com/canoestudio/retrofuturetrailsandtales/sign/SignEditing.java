@@ -138,7 +138,9 @@ public final class SignEditing {
 
             @Override
             public boolean canUseCommand(int permLevel, String commandName) {
-                return permLevel <= 2;
+                // SECURITY: 之前的实现硬编码 permLevel <= 2，等于把等级 2 权限
+                // 发给任何能点击告示牌的玩家。这里改为使用玩家真实权限。
+                return player.canUseCommand(permLevel, commandName);
             }
 
             @Override
