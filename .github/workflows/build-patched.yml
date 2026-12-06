@@ -16,14 +16,16 @@ jobs:
         with:
           java-version: "25"
           distribution: "zulu"
-      - name: Build
+      - name: Build all-in-one
         run: |
           chmod +x gradlew
-          ./gradlew buildAllMods --no-daemon --stacktrace
+          ./gradlew all --no-daemon --stacktrace
+      - name: List output
+        run: |
+          find all/build/distributions -type f -name "*.jar" -printf "%s %p\n" | sort -n
       - uses: actions/upload-artifact@v4
         with:
-          name: retrofuture-mods
-          path: |
-            modules/**/build/libs/*.jar
-            all/build/distributions/**
+          name: retrofuture-all
+          path: all/build/distributions/**/*.jar
           if-no-files-found: warn
+          compression-level: 9
