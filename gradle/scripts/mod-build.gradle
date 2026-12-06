@@ -120,6 +120,11 @@ repositories {
         name 'CleanroomMC Maven'
         url 'https://maven.cleanroommc.com'
     }
+    maven {
+        // JEI 1.12.2 artifacts (mezz.jei) are hosted here.
+        name 'BlameJared'
+        url 'https://maven.blamejared.com'
+    }
 }
 
 dependencies {
