@@ -1,0 +1,29 @@
+name: Build Patched
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - ".github/workflows/build-patched.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "25"
+          distribution: "zulu"
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew buildAllMods --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrofuture-mods
+          path: |
+            modules/**/build/libs/*.jar
+            all/build/distributions/**
+          if-no-files-found: warn
